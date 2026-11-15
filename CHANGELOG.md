@@ -1,5 +1,11 @@
 # Changelog
 
+## Version 4.8.0
+
+- Bump to Swift 6
+- Fix parse error on Linux
+- Merged: #200
+
 ## Version 4.7.4
 
 - Fix: #196

@@ -108,6 +108,19 @@ class AEXMLTests: SharedTesting {
     }
 
     @Test
+    func testXMLParserPreservesWhitespaceBeforeChildWhenTrimmingIsDisabled() throws {
+        var options = AEXMLOptions()
+        options.parserSettings.shouldTrimWhitespace = false
+        let testDocument = try AEXMLDocument(
+            xml: "<root><mixed> before <child>inner</child> after </mixed></root>",
+            options: options
+        )
+
+        #expect(testDocument.root["mixed"].value == " before ")
+        #expect(testDocument.root["mixed"]["child"].value == "inner")
+    }
+
+    @Test
     func testXMLParserError() {
         let testDocument = AEXMLDocument()
         let testData = Data()
