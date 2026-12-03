@@ -1,6 +1,5 @@
 [![Swift 6.4](https://img.shields.io/badge/Swift-6.0-orange.svg?style=flat)](https://swift.org)
-[![Platforms iOS | watchOS | tvOS | macOS](https://img.shields.io/badge/Platforms-iOS%20%7C%20watchOS%20%7C%20tvOS%20%7C%20macOS-lightgray.svg?style=flat)](http://www.apple.com)
-[![CocoaPods](https://img.shields.io/cocoapods/v/AEXML.svg?style=flat)](https://cocoapods.org/pods/AEXML)
+[![Platforms iOS | watchOS | tvOS | macOS | Linux](https://img.shields.io/badge/Platforms-iOS%20%7C%20watchOS%20%7C%20tvOS%20%7C%20macOS%20%7C%20Linux-lightgray.svg?style=flat)](https://swift.org)
 [![Swift Package Manager](https://img.shields.io/badge/SPM-compatible-brightgreen.svg)](https://github.com/apple/swift-package-manager)
 [![License MIT](https://img.shields.io/badge/License-MIT-lightgrey.svg?style=flat)](https://github.com/tadija/AEXML/blob/master/LICENSE)
 
@@ -247,12 +246,6 @@ not automatically preserved or validated.
 
 	```swift
     .package(url: "https://github.com/tadija/AEXML.git", from: "4.8.0")
-	```
-
-- [CocoaPods](http://cocoapods.org/):
-
-	```ruby
-	pod 'AEXML'
 	```
 
 ## Migrating to version 5

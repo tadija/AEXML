@@ -127,7 +127,6 @@
 		8B8C73681CD8114F00A4E197 /* Package.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Package.swift; sourceTree = "<group>"; };
 		8BD7A14319F0093F005F73F4 /* LICENSE */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = LICENSE; sourceTree = "<group>"; };
 		8BD7A14419F0093F005F73F4 /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
-		8BDEBA8C1AEC588700A12D92 /* AEXML.podspec */ = {isa = PBXFileReference; lastKnownFileType = text; path = AEXML.podspec; sourceTree = "<group>"; };
 		8BF04A102EC8D3A100C41F7E /* Format.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Format.swift; sourceTree = "<group>"; };
 		9434FE0B30A5D3E700FD5DA8 /* PerformanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceTests.swift; sourceTree = "<group>"; };
 		9434FE1030A6943700FD5DA8 /* SharedTesting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SharedTesting.swift; sourceTree = "<group>"; };
@@ -264,7 +263,6 @@
 				8BD7A14319F0093F005F73F4 /* LICENSE */,
 				8BD7A14419F0093F005F73F4 /* README.md */,
 				8B0D48AA1C594F8D0075C8BF /* CHANGELOG.md */,
-				8BDEBA8C1AEC588700A12D92 /* AEXML.podspec */,
 				8B3BE44E30A924FA0086B8C4 /* swift.yml */,
 			);
 			name = "Supporting Files";
