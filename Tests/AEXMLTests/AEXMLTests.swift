@@ -210,10 +210,10 @@ class AEXMLTests: SharedTesting {
     }
 
     @Test
-    func testXMLParserKeepsTextBeforeChildAndDropsTextAfterIt() throws {
+    func testXMLParserTrimsTextBeforeChildAndDropsTextAfterIt() throws {
         let testDocument = try AEXMLDocument(xml: "<root><mixed> before <child>inner</child> after </mixed></root>")
 
-        #expect(testDocument.root["mixed"].value == " before ")
+        #expect(testDocument.root["mixed"].value == "before")
         #expect(testDocument.root["mixed"]["child"].value == "inner")
     }
 
