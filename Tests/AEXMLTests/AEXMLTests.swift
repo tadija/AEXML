@@ -100,6 +100,14 @@ class AEXMLTests: SharedTesting {
     }
 
     @Test
+    func testXMLParserTrimsWhitespaceOfElementsWithChildren() throws {
+        let xml = "<root>\n    <child>text</child>\n</root>"
+        let document = try AEXMLDocument(xml: xml)
+        #expect(document.root.value == nil || document.root.value == "")
+        #expect(document.root["child"].value == "text")
+    }
+
+    @Test
     func testXMLParserError() {
         let testDocument = AEXMLDocument()
         let testData = Data()

@@ -80,7 +80,8 @@ internal class AEXMLParser: NSObject, XMLParserDelegate {
                 namespaceURI: String?,
                 qualifiedName qName: String?) {
         if parserSettings.shouldTrimWhitespace {
-            currentElement?.value = currentElement?.value?
+            // `currentElement` is `nil` after a child ended, so trim the element being closed.
+            currentParent?.value = currentParent?.value?
                 .trimmingCharacters(in: .whitespacesAndNewlines)
         }
         currentParent = currentParent?.parent
