@@ -443,6 +443,29 @@ class AEXMLTests: SharedTesting {
     }
 
     @Test
+    func testXMLEscapedStringOmitsOnlyInvalidXML10Characters() {
+        let invalid = "\u{0}\u{8}\u{B}\u{C}\u{E}\u{1F}\u{FFFE}\u{FFFF}"
+        let allowed = " \u{7F}\u{85}\u{D7FF}\u{E000}\u{FFFD}\u{10000}\u{10FFFF}"
+        #expect(invalid.xmlEscaped.isEmpty)
+        #expect(allowed.xmlEscaped == allowed)
+        #expect("a&\u{0}<b\t\n\r".xmlEscaped == "a&amp;&lt;b&#9;&#10;&#13;")
+    }
+
+    @Test
+    func testWritingInvalidXMLCharactersInTextAndAttributes() throws {
+        let document = AEXMLDocument()
+        let text = "A\u{0}B\t\n\r&#27; 👩‍💻"
+        let attributes = ["title": "C\u{1B}D"]
+        document.addChild(name: "item", value: text, attributes: attributes)
+
+        let parsed = try AEXMLDocument(xml: document.xml)
+        #expect(parsed.root.value == "AB\t\n\r&#27; 👩‍💻")
+        #expect(parsed.root.attributes["title"] == "CD")
+        #expect(document.root.value == text)
+        #expect(document.root.attributes == attributes)
+    }
+
+    @Test
     func testXMLString() {
         let testDocument = AEXMLDocument()
         let children = testDocument.addChild(name: "children")
