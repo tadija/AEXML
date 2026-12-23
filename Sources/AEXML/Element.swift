@@ -340,10 +340,11 @@ open class AEXMLElement {
 
 public extension String {
     
-    /// String representation of self with XML special characters escaped.
+    /// Escapes XML special characters and omits characters forbidden by XML 1.0.
     var xmlEscaped: String {
         // we need to make sure "&" is escaped first. Not doing this may break escaping the other characters
-        var escaped = replacingOccurrences(of: "&", with: "&amp;", options: .literal)
+        var escaped = removingInvalidXMLCharacters()
+            .replacingOccurrences(of: "&", with: "&amp;", options: .literal)
         
         // replace the other special characters and the whitespace that XML parsers would normalize
         let escapeChars = ["<" : "&lt;", ">" : "&gt;", "'" : "&apos;", "\"" : "&quot;", "\n": "&#10;", "\r": "&#13;", "\t": "&#9;"]
@@ -353,5 +354,25 @@ public extension String {
         
         return escaped
     }
+
+    private func removingInvalidXMLCharacters() -> String {
+        if unicodeScalars.allSatisfy(\.isAllowedInXML) { return self }
+        return String(unicodeScalars.filter(\.isAllowedInXML))
+    }
     
+}
+
+private extension Unicode.Scalar {
+    /// XML 1.0 §2.2, [2] Char (https://www.w3.org/TR/xml/#charsets).
+    var isAllowedInXML: Bool {
+        switch value {
+        case 0x09, 0x0A, 0x0D,
+             0x20...0xD7FF,
+             0xE000...0xFFFD,
+             0x10000...0x10FFFF:
+            return true
+        default:
+            return false
+        }
+    }
 }
