@@ -46,6 +46,38 @@ class AEXMLTests: SharedTesting {
         #expect(testDocument.xml == exampleDocument.xml)
     }
 
+    @Test(arguments: ["utf-8", "iso-8859-1", "windows-1252", "us-ascii", "utf-16"])
+    func testXMLDocumentInitFromStringIgnoresDeclaredEncoding(encoding: String) throws {
+        for declaration in ["<?xml version=\"1.0\" encoding=\"\(encoding)\" standalone=\"no\"?>",
+                            "<?xml version='1.0' encoding = '\(encoding)'?>\n"] {
+            let document = try AEXMLDocument(xml: declaration + "<root city=\"Čačak\">Café 🌍</root>")
+            #expect(document.root.value == "Café 🌍")
+            #expect(document.root.attributes["city"] == "Čačak")
+        }
+    }
+
+    @Test
+    func testXMLDocumentInitFromStringKeepsEncodingOutsideDeclaration() throws {
+        let document = try AEXMLDocument(xml: "<root encoding=\"utf-16\"> encoding=\"utf-16\"</root>")
+        #expect(document.root.attributes["encoding"] == "utf-16")
+        #expect(document.root.value == "encoding=\"utf-16\"")
+    }
+
+    @Test
+    func testXMLDocumentInitFromStringWithExplicitEncoding() throws {
+        let xml = "<?xml version=\"1.0\" encoding=\"iso-8859-1\"?><root>Café</root>"
+        let document = try AEXMLDocument(xml: xml, encoding: .isoLatin1)
+        #expect(document.root.value == "Café")
+    }
+
+    @Test
+    func testXMLDocumentReadsItsOwnOutputWithAnyHeaderEncoding() throws {
+        var options = AEXMLOptions()
+        options.documentHeader.encoding = "utf-16"
+        let document = AEXMLDocument(root: AEXMLElement(name: "root", value: "Café"), options: options)
+        #expect(try AEXMLDocument(xml: document.xml).root.value == "Café")
+    }
+
     @Test
     func testXMLOptions() throws {
         var options = AEXMLOptions()
