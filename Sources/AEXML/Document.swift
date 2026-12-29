@@ -80,7 +80,9 @@ open class AEXMLDocument: AEXMLElement {
     public convenience init(xml: String,
                             encoding: String.Encoding = String.Encoding.utf8,
                             options: any AEXMLOptionsProtocol = AEXMLOptions()) throws {
-        guard let data = xml.data(using: encoding) else { throw AEXMLError.parsingFailed }
+        // UTF-8 data must not carry a declaration that tells the parser to decode it as something else
+        let string = encoding == .utf8 ? xml.removingDeclaredEncoding : xml
+        guard let data = string.data(using: encoding) else { throw AEXMLError.parsingFailed }
         try self.init(xml: data, options: options)
     }
     
@@ -106,4 +108,20 @@ open class AEXMLDocument: AEXMLElement {
         root.appendXML(to: &xml, depth: depth + 1, format: format)
     }
     
+}
+
+private extension String {
+
+    /// Copy of self without `encoding` in the XML declaration, which makes XML parsers use UTF-8.
+    var removingDeclaredEncoding: String {
+        guard
+            let declaration = range(of: "^\\uFEFF?<\\?xml\\s[^>]*>", options: .regularExpression),
+            let encoding = range(of: "\\sencoding\\s*=\\s*(\"[^\"]*\"|'[^']*')",
+                                 options: .regularExpression, range: declaration)
+        else {
+            return self
+        }
+        return replacingCharacters(in: encoding, with: "")
+    }
+
 }
